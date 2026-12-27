@@ -1015,7 +1015,7 @@ class MoDAModel(nn.Module):
         if labels is not None:
             lm_loss = F.cross_entropy(
                 logits.view(-1, self.cfg.vocab_size),
-                labels.view(-1),
+                labels.reshape(-1),
                 ignore_index=-100,
             )
             if balance_losses and self.cfg.moe_balance_alpha > 0.0:
